@@ -13,6 +13,6 @@
     gimp
     inkscape
     krita
-    libreoffice-still
+    # libreoffice-still
   ];
 }

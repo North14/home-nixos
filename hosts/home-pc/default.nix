@@ -8,6 +8,7 @@
     ./hardware-configuration.nix
     ../../modules/nixos/base.nix
     ../../modules/nixos/desktop.nix
+    ../../modules/nixos/apps.nix
     ../../modules/nixos/dev.nix
     ../../modules/nixos/gaming.nix
     ../../modules/nixos/creative.nix

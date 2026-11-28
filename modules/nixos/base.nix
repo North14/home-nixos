@@ -39,10 +39,10 @@
   networking.firewall.checkReversePath = "loose";
   services.tailscale.enable = true;
 
-  hardware.bluetooth = {
-    enable = true;
-    powerOnBoot = true;
-  };
+  # hardware.bluetooth = {
+  #   enable = true;
+  #   powerOnBoot = true;
+  # };
 
   # Audio (PipeWire + WirePlumber)
   services.pulseaudio.enable = false;
@@ -55,8 +55,15 @@
     jack.enable = true;
   };
 
-  # Default shell & primary user
+  # Default shell & primary user (kept minimal so chezmoi owns ~/.zshrc)
   programs.zsh.enable = true;
+  programs.neovim = {
+    enable = true;
+    defaultEditor = true;
+    viAlias = true;
+    vimAlias = true;
+  };
+
   users.users.artifact = {
     isNormalUser = true;
     shell = pkgs.zsh;
@@ -68,12 +75,12 @@
     ];
   };
 
-  # Core system, diagnostics, and networking utilities
+  # Core system, dotfile management, diagnostics, and networking utilities
   environment.systemPackages = with pkgs; [
+    chezmoi
     nix-output-monitor
     nvd
     git
-    vim
     wget
     curl
     jq

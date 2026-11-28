@@ -15,18 +15,18 @@
   # Development, Cloud, and Kubernetes tooling
   environment.systemPackages = with pkgs; [
     kubectl
-    k9s
     kubernetes-helm
     kustomize
-    argocd
-    kind
-    minikube
     terraform
-    hcloud
     gh
     sops
     age
+
+    # AI coding agents
+    antigravity-cli
+    antigravity-hub
     opencode
+
     mise
     sqlc
     glow

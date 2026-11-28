@@ -13,7 +13,6 @@
     lutris
     wineWow64Packages.stable
     umu-launcher
-    rusty-path-of-building
-    chatterino2 # Swap for `chatterino7` if you want built-in 7TV emotes
+    chatterino2
   ];
 }

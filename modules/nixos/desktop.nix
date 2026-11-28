@@ -20,8 +20,13 @@
   services.gnome.gnome-keyring.enable = true;
   security.pam.services.greetd.enableGnomeKeyring = true;
 
-  # DMS helper tools and Wayland session utilities
+  # Terminal, DMS helper tools, audio utilities, and Wayland session helpers
   environment.systemPackages = with pkgs; [
+    ghostty
+    easyeffects
+    pavucontrol
+    helvum
+    xdg-user-dirs
     dgop
     matugen
     cliphist
