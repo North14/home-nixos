@@ -56,58 +56,6 @@ Because Home Manager is intentionally excluded, `chezmoi` owns everything inside
    ```bash
    chezmoi init --apply <your-chezmoi-repo>
    ```
-3. **Recommended portable adjustments in your `chezmoi` repo** (so the same dotfiles work cleanly on both Arch and NixOS):
-   - **`dot_zshrc`**: Change `export EDITOR="/usr/bin/nvim"` to `export EDITOR="nvim"` (NixOS does not place binaries in `/usr/bin`).
-   - **`~/.gitconfig`**: Change `!/usr/bin/gh auth git-credential` to `!gh auth git-credential`.
-   - **`private_dot_config/niri/config.kdl`**:
-     - Update `TERMINAL "alacritty"` and `spawn "alacritty";` to `ghostty` (or add `alacritty` temporarily to `modules/nixos/desktop.nix` during testing).
-     - Guard Arch-only startup spawns in a `chezmoi` template (`config.kdl.tmpl`) so NixOS doesn't try to run `/usr/lib/mate-polkit/...` or duplicate systemd-managed `dms run`:
-       ```gotemplate
-       {{- if ne .chezmoi.osRelease.id "nixos" }}
-       spawn-at-startup "dms" "run"
-       spawn-at-startup "/usr/lib/mate-polkit/polkit-mate-authentication-agent-1"
-       {{- end }}
-       ```
-4. **Ghostty starter config (`~/.config/ghostty/config`)** matching your Alacritty Everforest (`dank-theme.toml`) palette and Enter keybinds:
-   ```ini
-   # Switch to `theme = dankcolors` once DMS generates ~/.config/ghostty/themes/dankcolors
-   background = #2d353b
-   foreground = #d3c6aa
-   cursor-color = #a7c080
-   cursor-text = #2d353b
-   selection-background = #6c8446
-   selection-foreground = #d3c6aa
-
-   palette = 0=#232a2e
-   palette = 1=#dc7763
-   palette = 2=#67c060
-   palette = 3=#f0dd6b
-   palette = 4=#99b66d
-   palette = 5=#6c8446
-   palette = 6=#a7c080
-   palette = 7=#c4c9bd
-   palette = 8=#595c53
-   palette = 9=#ffaf9f
-   palette = 10=#9ce695
-   palette = 11=#fff2a5
-   palette = 12=#bbd397
-   palette = 13=#e2f9bf
-   palette = 14=#f0ffd8
-   palette = 15=#fcfff8
-
-   font-family = DejaVuSansM Nerd Font Mono
-   window-decoration = false
-   window-padding-x = 12
-   window-padding-y = 12
-   scrollback-limit = 10000
-   cursor-style = block
-   cursor-style-blink = true
-   mouse-hide-while-typing = true
-   app-notifications = no-clipboard-copy,no-config-reload
-   keybind = shift+enter=text:\n
-   keybind = ctrl+shift+enter=text:\x1b\r
-   ```
-
 ---
 
 ## Day-to-Day Management (`nh`)

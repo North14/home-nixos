@@ -69,6 +69,7 @@
     LIBVA_DRIVER_NAME = "nvidia";
     NVD_BACKEND = "direct";
     NIXOS_OZONE_WL = "1";
+    GTK_IM_MODULE = "simple";
   };
 
   # This value determines the NixOS release from which the default

@@ -17,6 +17,7 @@
     kubectl
     kubernetes-helm
     kustomize
+    zarf
     terraform
     gh
     sops

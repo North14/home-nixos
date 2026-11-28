@@ -1,14 +1,7 @@
-# Hardware configuration mirrored from the current Arch Linux /dev/sda layout:
-#   - /dev/sda1 (vfat): UUID=59CE-99EF -> /boot
-#   - /dev/sda2 (btrfs): UUID=c5d7c1bb-2cef-403b-ba47-bd4236cf3eb9 -> @, @home, @log
-#   (Arch's @pkg subvolume at /var/cache/pacman/pkg is intentionally omitted.)
-#
-# IMPORTANT: If you reformat or repartition disks when installing NixOS,
-# regenerate this file from the live ISO with:
-#   nixos-generate-config --show-hardware-config > hosts/home-pc/hardware-configuration.nix
 {
   config,
   lib,
+  pkgs,
   modulesPath,
   ...
 }:
@@ -29,7 +22,7 @@
   boot.extraModulePackages = [ ];
 
   fileSystems."/" = {
-    device = "/dev/disk/by-uuid/c5d7c1bb-2cef-403b-ba47-bd4236cf3eb9";
+    device = "/dev/disk/by-uuid/8270a53e-ef07-42c7-93e1-22de5870bcb4";
     fsType = "btrfs";
     options = [
       "subvol=@"
@@ -41,7 +34,7 @@
   };
 
   fileSystems."/home" = {
-    device = "/dev/disk/by-uuid/c5d7c1bb-2cef-403b-ba47-bd4236cf3eb9";
+    device = "/dev/disk/by-uuid/8270a53e-ef07-42c7-93e1-22de5870bcb4";
     fsType = "btrfs";
     options = [
       "subvol=@home"
@@ -52,20 +45,8 @@
     ];
   };
 
-  fileSystems."/var/log" = {
-    device = "/dev/disk/by-uuid/c5d7c1bb-2cef-403b-ba47-bd4236cf3eb9";
-    fsType = "btrfs";
-    options = [
-      "subvol=@log"
-      "compress=zstd:3"
-      "ssd"
-      "discard=async"
-      "space_cache=v2"
-    ];
-  };
-
   fileSystems."/boot" = {
-    device = "/dev/disk/by-uuid/59CE-99EF";
+    device = "/dev/disk/by-uuid/C41B-9417";
     fsType = "vfat";
     options = [
       "fmask=0022"

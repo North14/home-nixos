@@ -13,7 +13,7 @@
     }@inputs:
     let
       system = "x86_64-linux";
-      flakeDir = "/home/artifact/Documents/nixos-home";
+      flakeDir = "/home/artifact/Documents/home-nixos";
     in
     {
       nixosConfigurations.home-pc = nixpkgs.lib.nixosSystem {
