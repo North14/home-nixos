@@ -142,16 +142,3 @@ nh clean all
 - **Keep `flakeDir` accurate:**
   - `flakeDir` in `flake.nix` is set to `/home/artifact/Documents/nixos-home`. If you move this repo to another path, update `flakeDir` in `flake.nix`.
 
----
-
-## Deferred Arch Packages & Future Growth
-
-Kept out of this initial PoC to stay simple; easy to add as new modules in `modules/nixos/`:
-
-- **VPN, Printing & Services:** `mullvad-vpn` (`services.mullvad-vpn.enable = true;`), `cups` (`services.printing.enable = true;`), `ipscan`
-- **Creative / 3D Printing:** `audacity`, `kdePackages.kdenlive`, `openscad`, `orca-slicer` (recommended native replacement for `cura-bin` AppImage), `zotero`
-- **Embedded & Academic:** `kicad`, `esptool`, `picotool`, `micropython`, `mpremote`, `minicom`, `rpi-imager`, `texliveFull` / `tectonic`, `R`
-- **NixOS Ecosystem Upgrades (if you commit to NixOS long-term):**
-  - `direnv` + `nix-direnv` (per-project dev shells replacing `miniconda3` / `mise`)
-  - `home-manager` + `sops-nix` (declarative user configs & encrypted secrets using your `age` key)
-  - `nixvim` / `nvf` or `lazy.nvim` (migrating Neovim away from `vim-plug` + `coc.nvim`)
