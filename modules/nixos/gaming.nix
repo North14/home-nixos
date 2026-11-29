@@ -2,8 +2,8 @@
 {
   programs.steam = {
     enable = true;
-    remotePlay.openFirewall = true;
-    localNetworkGameTransfers.openFirewall = true;
+    remotePlay.openFirewall = false;
+    localNetworkGameTransfers.openFirewall = false;
   };
 
   programs.gamemode.enable = true;

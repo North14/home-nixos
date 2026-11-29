@@ -34,6 +34,7 @@
     cava
     libsecret
     xdg-utils
+    xwayland-satellite
   ];
 
   # Fonts (DejaVu, Atkinson Hyperlegible Mono, Nerd Fonts, Noto + Emoji)
