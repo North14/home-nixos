@@ -14,8 +14,10 @@
     configHome = "/home/artifact";
   };
 
-  # Desktop integration, Polkit, DConf (EasyEffects), and Keyring (Neovim secret-tool)
+  # Desktop integration, Polkit, Power Profiles, DConf (EasyEffects), and Keyring (Neovim secret-tool)
   security.polkit.enable = true;
+  services.power-profiles-daemon.enable = true;
+  services.upower.enable = true;
   programs.dconf.enable = true;
   services.gnome.gnome-keyring.enable = true;
   security.pam.services.greetd.enableGnomeKeyring = true;
