@@ -16,14 +16,26 @@
       flakeDir = "/home/artifact/Documents/home-nixos";
     in
     {
-      nixosConfigurations.home-pc = nixpkgs.lib.nixosSystem {
-        inherit system;
-        specialArgs = {
-          inherit inputs flakeDir;
+      nixosConfigurations = {
+        home-pc = nixpkgs.lib.nixosSystem {
+          inherit system;
+          specialArgs = {
+            inherit inputs flakeDir;
+          };
+          modules = [
+            ./hosts/home-pc
+          ];
         };
-        modules = [
-          ./hosts/home-pc
-        ];
+
+        laptop-pc = nixpkgs.lib.nixosSystem {
+          inherit system;
+          specialArgs = {
+            inherit inputs flakeDir;
+          };
+          modules = [
+            ./hosts/laptop-pc
+          ];
+        };
       };
     };
 }
