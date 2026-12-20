@@ -39,5 +39,16 @@
     gcc
     gnumake
     pkg-config
+
+    # rust
+    rustc
+    cargo
+    rustfmt
+    clippy
+    rust-analyzer
   ];
+
+  environment.sessionVariables = {
+    RUST_SRC_PATH = "${pkgs.rustPlatform.rustLibSrc}";
+  };
 }
